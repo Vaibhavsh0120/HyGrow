@@ -1,144 +1,115 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Keys-3/HyGrow_Software/main/FrontEnd/assets/images/hygrow-icon.png" width="100" alt="HyGrow icon">
+  <img src="HyGrow_Docs/media/hygrow-banner.jpg" width="100%" alt="Illustration of a tabletop hydroponic system with leafy greens and a sensor enclosure">
 </p>
 
-# HyGrow
+<h1 align="center">HyGrow</h1>
 
-**See your grow system clearly. Keep your farm work connected.**
+<p align="center"><strong>Hydroponic monitoring, crop logs, and farm tools</strong></p>
 
-HyGrow brings together an ESP32-S3 sensor controller, an Android/iOS/web app,
-and an API for hydroponics monitoring, farm management, and plant insights.
-The board also hosts its own dashboard for local use.
+<p align="center">
+  <a href="https://hygrow-virid.vercel.app/">Open the web app</a> ·
+  <a href="https://github.com/Keys-3/HyGrow_Software/releases/latest">Get the mobile app</a> ·
+  <a href="#quick-start">Run HyGrow locally</a>
+</p>
 
-[Mobile releases](https://github.com/Keys-3/HyGrow_Software/releases)
-· [LiveContainer source](https://github.com/Keys-3/HyGrow_Software/releases/latest/download/apps.json)
-· [Quick start](#quick-start)
-· [Architecture](#system-architecture)
+<p align="center">
+  <a href="https://github.com/Keys-3/HyGrow_Software/actions/workflows/verify.yml"><img src="https://github.com/Keys-3/HyGrow_Software/actions/workflows/verify.yml/badge.svg?branch=main" alt="Software checks"></a>
+  <a href="https://github.com/Vaibhavsh0120/HyGrow_IoT/actions/workflows/verify.yml"><img src="https://github.com/Vaibhavsh0120/HyGrow_IoT/actions/workflows/verify.yml/badge.svg?branch=main" alt="Firmware checks"></a>
+  <a href="https://github.com/Keys-3/HyGrow_Software/releases/latest"><img src="https://img.shields.io/github/v/release/Keys-3/HyGrow_Software?label=mobile" alt="Latest mobile release"></a>
+</p>
 
-[![Software checks](https://github.com/Keys-3/HyGrow_Software/actions/workflows/verify.yml/badge.svg)](https://github.com/Keys-3/HyGrow_Software/actions/workflows/verify.yml)
-[![Firmware checks](https://github.com/Vaibhavsh0120/HyGrow_IoT/actions/workflows/verify.yml/badge.svg)](https://github.com/Vaibhavsh0120/HyGrow_IoT/actions/workflows/verify.yml)
+HyGrow is a college project that connects an ESP32-S3 grow controller to an Android, iOS, and web app. Use the dashboard to check a growing system, then follow each crop from planting to harvest in Plant Logs.
 
-## What HyGrow does
-
-| Area | Capability |
+| Area | What you can do |
 | --- | --- |
-| **Grow-system monitoring** | Air temperature, humidity, water temperature, water level, light, TDS, and pH when the relevant sensors are enabled and calibrated. |
-| **Local access** | An on-device dashboard and an optional configured `/status` connection from the app. |
-| **Useful observations** | Sample freshness, sensor health, simulation labels, and charts from samples observed during the session. |
-| **Farm management** | Inventory, marketplace listings, orders, and account-based access. |
-| **Plant insights** | Leaf disease classification, growth inference, and AI chat through configured backend providers. |
+| **Dashboard** | Check air temperature, humidity, VPD, pH, TDS, reservoir level, light, and water temperature as the enabled sensors report them. See alerts and recent trends. |
+| **Plant Logs** | Start a crop cycle for a device, record observations and photos, see trends, mark a harvest, and export records. |
+| **Devices** | Pair a board over Bluetooth, name it, and recover its Wi-Fi connection. Rename a device without changing its permanent UID. |
+| **Web Doctor** | Open the board’s own web dashboard for sensor diagnostics, calibration, and demo mode. |
+| **Plant and farm tools** | Use configured disease and growth services, manage inventory, list produce, and track orders. |
 
-> Physical pump control and irrigation automation are not implemented. AI,
-> email, payments, and remote access need their respective services configured.
-
-## System architecture
+## How it works
 
 ```mermaid
 flowchart LR
-    subgraph Grow["Grow system / local network"]
-        Sensors["Hydroponic sensors"]
-        Board["ESP32-S3 controller"]
-        Dashboard["On-device web dashboard"]
-        Sensors -->|Sample readings| Board
-        Board <-->|Readings and settings| Dashboard
-    end
-
-    subgraph Software["HyGrow software"]
-        App["Android / iOS / web app"]
-        Auth["Firebase Authentication"]
-        DB["Firestore: devices and farm data"]
-        API["Express API"]
-        Auth -->|Sign-in and ID token| App
-        App <-->|Scoped account and farm data| DB
-        App -->|Authenticated requests| API
-        API <-->|Orders and stock transactions| DB
-    end
-
-    Board -->|Direct Wi-Fi on Android and iOS| App
-    Board -->|Optional telemetry uploads| DB
-    API -->|Leaf image inference| Model["Hugging Face / Gradio disease model"]
-    API --> Services["Configured growth model, Gemini, SMTP and Razorpay"]
-    AI["HyGrow AI: training and ONNX export"] -.->|Manual model deployment| Model
+    Sensors[Grow-system sensors] --> Board[ESP32-S3]
+    Board <-->|Diagnostics and calibration| Doctor[Web Doctor]
+    Board <-->|Bluetooth setup, mobile only| App[Android, iOS and web]
+    Board -->|Direct Wi-Fi, mobile only| App
+    Board -->|Paired cloud upload| API[Express API]
+    Board -. Legacy cloud upload .-> Latest[(Firestore latest readings)]
+    API -->|Updates device reading| Latest
+    API <-->|Stores and reads summaries| History[(Firestore crop history)]
+    Latest -->|Cloud dashboard readings| App
+    API -->|Plant Logs summaries| App
+    API -->|Plant inference| AI[Configured AI services]
 ```
 
-Sensors feed the board. The mobile app uses fresh Direct readings from an
-enrolled board on the same Wi-Fi and falls back to Cloud. The hosted web app
-uses Cloud. Dashboard charts show recent observations, and Plant Logs keeps
-crop-cycle summaries, photos and notes. See the
-[telemetry guide](https://github.com/Keys-3/HyGrow_Software/blob/main/docs/TELEMETRY.md).
-
-## Get the mobile app
-
-| Platform | Download / installation |
+| View | Where the readings come from |
 | --- | --- |
-| **Android** | Get the `.apk` from the [latest release](https://github.com/Keys-3/HyGrow_Software/releases/latest). Supports ARM64 and ARMv7 phones. |
-| **iOS** | Get the unsigned `.ipa` from the same release for LiveContainer or external signing. |
-| **LiveContainer** | Open **Sources → +** and add the [HyGrow source](https://github.com/Keys-3/HyGrow_Software/releases/latest/download/apps.json). |
+| Cloud dashboard | A paired ESP32 sends authenticated telemetry to the Express API, which updates Firestore. The app listens to Firestore for the latest reading. An unenrolled legacy board can upload to Firestore directly. |
+| Direct dashboard | Android and iOS read from a paired ESP32 on the same Wi-Fi. |
+| Plant Logs | For paired devices, the app requests sensor history from the Express API, which reads the crop summaries stored in Firestore. |
 
-Copy this URL into LiveContainer:
+The hosted web dashboard uses Cloud. Missing or disabled readings stay unavailable. [Telemetry and crop history guide](https://github.com/Keys-3/HyGrow_Software/blob/main/docs/TELEMETRY.md)
 
-```text
-https://github.com/Keys-3/HyGrow_Software/releases/latest/download/apps.json
-```
+## Get the app
 
-Every manual release reserves a new version and higher Android/iOS build numbers,
-builds both packages, and updates the same source URL after successful publication.
-The source becomes available with the first completed release. LiveContainer
-installation and launch still need an iPhone check.
+| Platform | Where to start |
+| --- | --- |
+| Web | Open the [HyGrow web app](https://hygrow-virid.vercel.app/) and sign in to the dashboard. |
+| Android | Download the APK from the [latest mobile release](https://github.com/Keys-3/HyGrow_Software/releases/latest). |
+| iOS | Download the unsigned IPA from the [same release](https://github.com/Keys-3/HyGrow_Software/releases/latest) for LiveContainer or external signing. |
+| LiveContainer | In **Sources → +**, paste the permanent [HyGrow source URL](https://github.com/Keys-3/HyGrow_Software/releases/latest/download/apps.json). It follows the latest successfully published release. |
 
 ## Quick start
 
-### 1. Clone all components
+### Run the software on Windows
 
-```sh
+Install **Node.js 22.13+** and use **PowerShell 5.1 or newer**. Install `age` if you’ll restore the encrypted environment backups.
+
+```powershell
 git clone --recurse-submodules https://github.com/Vaibhavsh0120/HyGrow.git
-cd HyGrow
+Set-Location HyGrow/HyGrow_Software
+.\dev.ps1
 ```
 
-Already cloned? Initialize missing components with `git submodule update --init --recursive`.
+| Menu option | Use it to |
+| --- | --- |
+| **1 · Setup** | Install frontend and backend dependencies from their own lockfiles. |
+| **2 · Decrypt** | Restore both local `.env` files with your private age key entered in the terminal. If setting up a new environment, fill in the two `.env.example` templates instead. |
+| **3 · Encrypt** | Back up the local environment files as `.env.age` for Git. |
+| **4 · Check environment** | Check that both `.env` files have the required template keys. |
+| **5 · Local** | Start the frontend and local API. Open the URL printed by Expo. The API defaults to port 3000. |
+| **6 · Hosted** | Start the frontend against the hosted API. |
 
-### 2. Configure and start the software
+Stop the services with **Ctrl+C**. The [software guide](https://github.com/Keys-3/HyGrow_Software#run-locally) covers direct commands, native LAN development, and environment setup. [Docker deployment](https://github.com/Keys-3/HyGrow_Software/blob/main/docs/DOCKER.md) is also available.
 
-Requires **Node.js 22.13 or newer**. Follow the
-[first-time software setup](https://github.com/Keys-3/HyGrow_Software#first-time-setup)
-to configure the environment files, then run:
+If the repository was cloned without its components, run `git submodule update --init --recursive` from the project root.
 
-```sh
-cd HyGrow_Software
-npm run install-all
-npm start
+### Set up an ESP32-S3 board
+
+Follow the [wire and flash steps](https://github.com/Vaibhavsh0120/HyGrow_IoT#first-setup) and the [wiring diagram](https://github.com/Vaibhavsh0120/HyGrow_IoT/blob/main/docs/ESP32-S3%20Sensor%20Wiring%20Diagram.png). For a managed board, the path is:
+
+```mermaid
+flowchart LR
+    A["Enroll and flash the board"] --> B["Open Settings → Devices on the phone"]
+    B --> C["Find the board over Bluetooth"]
+    C --> D["Enter 2.4 GHz Wi-Fi and Web Doctor credentials"]
+    D --> E["Open Dashboard and start a crop in Plant Logs"]
 ```
 
-Open the web address printed by Expo. The API runs on **port 3000**.
-Stop both with **Ctrl+C**; use `npm start` for later runs.
+Hold **BOOT** for about **3 seconds**, then release to reopen pairing for Wi-Fi recovery. Hold it for **30 seconds** for a factory reset. Managed enrollment requires the matching deployed API, Firestore rules, and indexes. [Firebase and API rollout guide](https://github.com/Keys-3/HyGrow_Software/tree/main/BackEnd#device-pairing-and-crop-history)
 
-### 3. Connect a device
+## Repository map
 
-Follow the [IoT wiring and flashing guide](https://github.com/Vaibhavsh0120/HyGrow_IoT).
-Match `EXPO_PUBLIC_DEVICE_ID` to the board's configured device ID and provision
-access to its `devices/{deviceId}` document. Optionally configure
-`EXPO_PUBLIC_LOCAL_STATUS_URL` as `http://<device-ip>/status`.
-Try the board dashboard in **Demo Mode** before connecting sensors.
+| Component | Where to work |
+| --- | --- |
+| [HyGrow Software](https://github.com/Keys-3/HyGrow_Software) | `FrontEnd` for Expo and native modules, `BackEnd` for the API, `BackEnd/firebase` for Firebase rules and Functions. |
+| [HyGrow IoT](https://github.com/Vaibhavsh0120/HyGrow_IoT) | ESP32-S3 firmware, sensor drivers, Bluetooth setup, and the local Web Doctor. |
+| [HyGrow AI](https://github.com/sam120904/HyGrow_AI) | Training and deployment code for the leaf disease classifier. |
+| [Project documents](HyGrow_Docs/) | Project synopsis, presentations, and research notes. |
 
-> A phone's `localhost` refers to the phone. Use the development computer's LAN IP
-> for its API and keep devices on reachable Wi-Fi. Release APIs require HTTPS.
-> Keep existing `.env` files and all server credentials private.
+The software, firmware, and AI are Git submodules. Publish component changes before updating their references here.
 
-## Project components
-
-| Repository / folder | Responsibility | Technology |
-| --- | --- | --- |
-| [HyGrow Software](https://github.com/Keys-3/HyGrow_Software) | App, authenticated APIs, farm tools, and provider integrations | Expo, React Native, Express, Firebase |
-| [HyGrow IoT](https://github.com/Vaibhavsh0120/HyGrow_IoT) | Sensor sampling, calibration, local dashboard, and telemetry | ESP32-S3, C++, FreeRTOS, PlatformIO, LittleFS |
-| [HyGrow AI](https://github.com/sam120904/HyGrow_AI) | Fifteen-class pepper, potato, and tomato leaf classifier; training and inference tooling | Python, PyTorch, MobileNetV3, ONNX, Gradio |
-| [Project documents](HyGrow_Docs/) | Presentations and supporting project material | Documentation |
-
-Software, IoT, and AI are independent Git submodules. Push component commits first,
-then update their references in this parent repository.
-
-## Verification and development
-
-Use each component's README for setup and checks. The
-[review notes](docs/final-review.md) record verified work and remaining integration
-requirements. Builds and automated tests do not establish sensor accuracy,
-physical-device behavior, or live AI/email/payment operation.
+If HyGrow helps with your project, [star this repository](https://github.com/Vaibhavsh0120/HyGrow).
