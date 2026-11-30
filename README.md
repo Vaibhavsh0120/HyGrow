@@ -54,20 +54,18 @@ flowchart LR
         API <-->|Orders and stock transactions| DB
     end
 
-    Board -->|Configured local HTTP: /status| App
+    Board -->|Direct Wi-Fi on Android and iOS| App
     Board -->|Optional telemetry uploads| DB
     API -->|Leaf image inference| Model["Hugging Face / Gradio disease model"]
     API --> Services["Configured growth model, Gemini, SMTP and Razorpay"]
     AI["HyGrow AI: training and ONNX export"] -.->|Manual model deployment| Model
 ```
 
-Sensors feed the board; readings reach the local dashboard, configured app HTTP,
-or Firestore. The app prefers fresh configured local samples and falls back to
-authenticated cloud readings. Missing values stay missing and simulation is labelled.
-
-The firmware supports UDP discovery on **39400**; the app currently uses an
-explicit local URL. Charts are session observations, not a persisted historical
-archive. See the [telemetry guide](https://github.com/Keys-3/HyGrow_Software/blob/main/FrontEnd/docs/TELEMETRY.md).
+Sensors feed the board. The mobile app uses fresh Direct readings from an
+enrolled board on the same Wi-Fi and falls back to Cloud. The hosted web app
+uses Cloud. Dashboard charts show recent observations, and Plant Logs keeps
+crop-cycle summaries, photos and notes. See the
+[telemetry guide](https://github.com/Keys-3/HyGrow_Software/blob/main/docs/TELEMETRY.md).
 
 ## Get the mobile app
 
