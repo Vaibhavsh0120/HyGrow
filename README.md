@@ -57,7 +57,8 @@ The hosted web dashboard uses Cloud. Missing or disabled readings stay unavailab
 
 | Platform | Where to start |
 | --- | --- |
-| Web | Open the [HyGrow web app](https://hygrow-india.duckdns.org/) and sign in to the dashboard. |
+| Web | Open the [primary HyGrow web app on Oracle](https://hygrow-india.duckdns.org/) and sign in to the dashboard. |
+| Standby web | Open the [Vercel standby app](https://hygrow-virid.vercel.app/) with a Firebase account. It uses its own account and device records. |
 | Android | Download the APK from the [latest mobile release](https://github.com/Keys-3/HyGrow_Software/releases/latest). |
 | iOS | Download the unsigned IPA from the [same release](https://github.com/Keys-3/HyGrow_Software/releases/latest) for LiveContainer or external signing. |
 | LiveContainer | In **Sources → +**, paste the permanent [HyGrow source URL](https://github.com/Keys-3/HyGrow_Software/releases/latest/download/apps.json). It follows the latest successfully published release. |
