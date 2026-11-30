@@ -100,7 +100,7 @@ flowchart LR
     D --> E["Open Dashboard and start a crop in Plant Logs"]
 ```
 
-Hold **BOOT** for about **3 seconds**, then release to reopen pairing for Wi-Fi recovery. Hold it for **30 seconds** for a factory reset. Managed enrollment requires the matching deployed API. [Coolify deployment and device enrollment guide](https://github.com/Keys-3/HyGrow_Software/blob/main/docs/COOLIFY.md#device-lifecycle)
+Hold **BOOT** for **3 seconds**, then release to turn Bluetooth pairing on or off. The onboard light blinks green while pairing is open, and pairing closes after **5 minutes**. A **30-second** hold and release resets the board and opens a fresh pairing window. Managed enrollment requires the matching deployed API. [Coolify deployment and device enrollment guide](https://github.com/Keys-3/HyGrow_Software/blob/main/docs/COOLIFY.md#device-lifecycle)
 
 ## Repository map
 
