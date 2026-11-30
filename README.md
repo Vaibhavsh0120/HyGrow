@@ -99,13 +99,13 @@ flowchart LR
     D --> E["Open Dashboard and start a crop in Plant Logs"]
 ```
 
-Hold **BOOT** for about **3 seconds**, then release to reopen pairing for Wi-Fi recovery. Hold it for **30 seconds** for a factory reset. Managed enrollment requires the matching deployed API, Firestore rules, and indexes. [Firebase and API rollout guide](https://github.com/Keys-3/HyGrow_Software/tree/main/BackEnd#device-pairing-and-crop-history)
+Hold **BOOT** for about **3 seconds**, then release to reopen pairing for Wi-Fi recovery. Hold it for **30 seconds** for a factory reset. Managed enrollment requires the matching deployed API. [Coolify deployment and device enrollment guide](https://github.com/Keys-3/HyGrow_Software/blob/main/docs/COOLIFY.md#device-lifecycle)
 
 ## Repository map
 
 | Component | Where to work |
 | --- | --- |
-| [HyGrow Software](https://github.com/Keys-3/HyGrow_Software) | `FrontEnd` for Expo and native modules, `BackEnd` for the API, `BackEnd/firebase` for Firebase rules and Functions. |
+| [HyGrow Software](https://github.com/Keys-3/HyGrow_Software) | `Frontend` for Expo and native modules, `Backend` for the API, `Backend/firebase` for the legacy Firebase rules and Functions. |
 | [HyGrow IoT](https://github.com/Vaibhavsh0120/HyGrow_IoT) | ESP32-S3 firmware, sensor drivers, Bluetooth setup, and the local Web Doctor. |
 | [HyGrow AI](https://github.com/sam120904/HyGrow_AI) | Training and deployment code for the leaf disease classifier. |
 | [Project documents](HyGrow_Docs/) | Project synopsis, presentations, and research notes. |
