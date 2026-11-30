@@ -7,7 +7,7 @@
 <p align="center"><strong>Hydroponic monitoring, crop logs, and farm tools</strong></p>
 
 <p align="center">
-  <a href="https://hygrow-virid.vercel.app/">Open the web app</a> ·
+  <a href="https://hygrow-india.duckdns.org/">Open the web app</a> ·
   <a href="https://github.com/Keys-3/HyGrow_Software/releases/latest">Get the mobile app</a> ·
   <a href="#quick-start">Run HyGrow locally</a>
 </p>
@@ -57,7 +57,7 @@ The hosted web dashboard uses Cloud. Missing or disabled readings stay unavailab
 
 | Platform | Where to start |
 | --- | --- |
-| Web | Open the [HyGrow web app](https://hygrow-virid.vercel.app/) and sign in to the dashboard. |
+| Web | Open the [HyGrow web app](https://hygrow-india.duckdns.org/) and sign in to the dashboard. |
 | Android | Download the APK from the [latest mobile release](https://github.com/Keys-3/HyGrow_Software/releases/latest). |
 | iOS | Download the unsigned IPA from the [same release](https://github.com/Keys-3/HyGrow_Software/releases/latest) for LiveContainer or external signing. |
 | LiveContainer | In **Sources → +**, paste the permanent [HyGrow source URL](https://github.com/Keys-3/HyGrow_Software/releases/latest/download/apps.json). It follows the latest successfully published release. |
