@@ -54,7 +54,7 @@ flowchart LR
 
 The hosted web dashboard uses Cloud. Missing or disabled readings stay unavailable. [Telemetry and crop history guide](https://github.com/Keys-3/HyGrow_Software/blob/main/docs/TELEMETRY.md)
 
-The [research architecture figures](HyGrow_Docs/research/architecture) include editable SVGs and 300 DPI PNGs for the firmware, frontend, backend workflows, complete system, and module architecture.
+The [research architecture figures](HyGrow_Docs/research/architecture) include 300 DPI PNGs for the firmware, frontend, backend workflows, complete system, and module architecture.
 
 ## Get the app
 
