@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 901" width="1120" height="901" role="img" aria-labelledby="title description" xml:lang="en">
+  <title id="title">HyGrow frontend architecture</title>
+  <desc id="description">The responsive web and native mobile clients restore or create a session. The backend authorizes account, role and resource access. The Farmer workspace provides device management, live readings, crop evidence, inventory, listings and seller orders. Customers reach cash-on-delivery checkout from a listing or through Cart, then track the order.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 10" markerWidth="12" markerHeight="10" refX="11" refY="5" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0L12 5L0 10Z" fill="#384e61"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="901" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172737">
+    <text x="50" y="65" font-size="43" font-weight="700">HyGrow frontend architecture</text>
+    <text x="50" y="102" font-size="20" fill="#3a5063">Shared account access with Farmer and Customer workflows</text>
+    <path d="M50 121H1070" stroke="#acbcc8" stroke-width="1.4"/>
+    <g>
+    <rect x="50" y="147" width="284" height="112" rx="8" fill="#eaf3fb" stroke="#6a8eab" stroke-width="1.8"/>
+    <text x="69" y="179" font-size="23" font-weight="700" fill="#204f74">Web and mobile apps</text>
+    <text x="69" y="208" font-size="21">Responsive web app</text>
+    <text x="69" y="233" font-size="21">Native Android and iOS</text>
+    </g>
+    <g>
+    <rect x="405" y="147" width="310" height="112" rx="8" fill="#eaf3fb" stroke="#6a8eab" stroke-width="1.8"/>
+    <text x="424" y="179" font-size="24" font-weight="700" fill="#204f74">Account and session</text>
+    <text x="424" y="208" font-size="19">Sign in or restore a session</text>
+    <text x="424" y="233" font-size="19">Load the account role</text>
+    </g>
+    <g>
+    <rect x="786" y="147" width="284" height="112" rx="8" fill="#eaf3fb" stroke="#6a8eab" stroke-width="1.8"/>
+    <text x="805" y="179" font-size="24" font-weight="700" fill="#204f74">Backend API</text>
+    <text x="805" y="208" font-size="21">Enforce session, role and</text>
+    <text x="805" y="233" font-size="21">resource permissions</text>
+    </g>
+    <path d="M334 203H404" fill="none" stroke="#384e61" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M715 203H785" fill="none" stroke="#384e61" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M560 259V288H295V314" fill="none" stroke="#384e61" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M560 288H825V314" fill="none" stroke="#384e61" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="50" y="315" width="490" height="512" rx="8" fill="#eaf5ef" stroke="#6d9680" stroke-width="1.8"/>
+    <rect x="580" y="315" width="490" height="512" rx="8" fill="#fcf3e4" stroke="#ab854d" stroke-width="1.8"/>
+    <text x="71" y="353" font-size="28" font-weight="700" fill="#285742">Farmer workspace</text>
+    <text x="601" y="353" font-size="28" font-weight="700" fill="#684718">Customer workspace</text>
+    <g>
+    <rect x="71" y="377" width="448" height="91" rx="8" fill="#ffffff" stroke="#a6b5c1" stroke-width="1.8"/>
+    <text x="90" y="409" font-size="24" font-weight="700">Manage Devices</text>
+    <text x="90" y="438" font-size="20">Pair a board over BLE in the mobile app</text>
+    </g>
+    <g>
+    <rect x="601" y="377" width="448" height="91" rx="8" fill="#ffffff" stroke="#a6b5c1" stroke-width="1.8"/>
+    <text x="620" y="409" font-size="24" font-weight="700">Marketplace</text>
+    <text x="620" y="438" font-size="20">Browse published produce listings</text>
+    </g>
+    <path d="M825 468V488" fill="none" stroke="#384e61" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <g>
+    <rect x="71" y="489" width="448" height="91" rx="8" fill="#ffffff" stroke="#a6b5c1" stroke-width="1.8"/>
+    <text x="90" y="521" font-size="24" font-weight="700">Dashboard</text>
+    <text x="90" y="544" font-size="20">View direct LAN or authorized cloud readings</text>
+    <text x="90" y="568" font-size="20">See the reading source and freshness</text>
+    </g>
+    <g>
+    <rect x="601" y="489" width="448" height="91" rx="8" fill="#ffffff" stroke="#a6b5c1" stroke-width="1.8"/>
+    <text x="620" y="521" font-size="24" font-weight="700">Cart</text>
+    <text x="620" y="550" font-size="20">Review items and choose one to buy</text>
+    </g>
+    <path d="M825 580V600" fill="none" stroke="#384e61" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <g>
+    <rect x="71" y="601" width="448" height="91" rx="8" fill="#ffffff" stroke="#a6b5c1" stroke-width="1.8"/>
+    <text x="90" y="633" font-size="24" font-weight="700">Plant Logs</text>
+    <text x="90" y="656" font-size="20">Review crop cycles and sensor trends</text>
+    <text x="90" y="680" font-size="20">Record observations and photos</text>
+    </g>
+    <g>
+    <rect x="601" y="601" width="448" height="91" rx="8" fill="#ffffff" stroke="#a6b5c1" stroke-width="1.8"/>
+    <text x="620" y="633" font-size="24" font-weight="700">Cash-on-delivery checkout</text>
+    <text x="620" y="662" font-size="20">Enter delivery details and place the order</text>
+    </g>
+    <path d="M825 692V712" fill="none" stroke="#384e61" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <g>
+    <rect x="71" y="713" width="448" height="91" rx="8" fill="#ffffff" stroke="#a6b5c1" stroke-width="1.8"/>
+    <text x="90" y="745" font-size="24" font-weight="700">Inventory and seller orders</text>
+    <text x="90" y="774" font-size="20">Manage stock, publish listings and fulfill orders</text>
+    </g>
+    <g>
+    <rect x="601" y="713" width="448" height="91" rx="8" fill="#ffffff" stroke="#a6b5c1" stroke-width="1.8"/>
+    <text x="620" y="745" font-size="24" font-weight="700">Orders</text>
+    <text x="620" y="774" font-size="20">Track delivery or cancel a pending order</text>
+    </g>
+    <path d="M600 420H590V646H600" fill="none" stroke="#384e61" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="50" y="869" font-size="20" fill="#3a5063">Customers can open checkout from a listing or through Cart.</text>
+  </g>
+</svg>

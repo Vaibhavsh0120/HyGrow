@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 817" width="1120" height="817" role="img" aria-labelledby="title description" xml:lang="en">
+  <title id="title">HyGrow IoT architecture</title>
+  <desc id="description">Physical sensors feed an ESP32-S3, which conditions measurements and builds a telemetry snapshot. The board supplies local diagnostics and authorized LAN readings. It uploads signed telemetry to the cloud API over Wi-Fi, and replays measured samples held in an ownership-scoped LittleFS queue after recovery. The mobile setup flow uses Bluetooth Low Energy for the device claim and Wi-Fi configuration.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 10" markerWidth="12" markerHeight="10" refX="11" refY="5" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0L12 5L0 10Z" fill="#384e61"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="817" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172737">
+    <text x="50" y="65" font-size="43" font-weight="700">HyGrow IoT architecture</text>
+    <text x="50" y="102" font-size="20" fill="#3a5063">Sensor acquisition, device setup and local or cloud telemetry</text>
+    <path d="M50 121H1070" stroke="#acbcc8" stroke-width="1.4"/>
+    <text x="50" y="152" font-size="19" font-weight="700" fill="#285742" letter-spacing="1.4">PHYSICAL INPUTS</text>
+    <text x="360" y="152" font-size="19" font-weight="700" fill="#204f74" letter-spacing="1.4">ESP32-S3 N16R8 FIRMWARE</text>
+    <text x="814" y="152" font-size="19" font-weight="700" fill="#554071" letter-spacing="1.4">NETWORK ENDPOINTS</text>
+    <rect x="50" y="171" width="250" height="577" rx="8" fill="#eaf5ef" stroke="#6d9680" stroke-width="1.8"/>
+    <rect x="360" y="171" width="366" height="577" rx="8" fill="#f2f5f8" stroke="#8899a7" stroke-width="1.8"/>
+    <text x="70" y="214" font-size="24" font-weight="700" fill="#285742">DHT22</text>
+    <text x="70" y="242" font-size="20">Air temp. and humidity</text>
+    <path d="M70 260H280" stroke="#acbcc8" stroke-width="1.4"/>
+    <text x="70" y="304" font-size="24" font-weight="700" fill="#285742">DS18B20</text>
+    <text x="70" y="332" font-size="20">Water temperature</text>
+    <path d="M70 350H280" stroke="#acbcc8" stroke-width="1.4"/>
+    <text x="70" y="394" font-size="24" font-weight="700" fill="#285742">BH1750</text>
+    <text x="70" y="422" font-size="20">Ambient illuminance</text>
+    <path d="M70 440H280" stroke="#acbcc8" stroke-width="1.4"/>
+    <text x="70" y="484" font-size="24" font-weight="700" fill="#285742">TDS probe</text>
+    <text x="70" y="512" font-size="20">Total dissolved solids</text>
+    <path d="M70 530H280" stroke="#acbcc8" stroke-width="1.4"/>
+    <text x="70" y="574" font-size="24" font-weight="700" fill="#285742">pH probe</text>
+    <text x="70" y="602" font-size="20">Acidity or alkalinity</text>
+    <path d="M70 620H280" stroke="#acbcc8" stroke-width="1.4"/>
+    <text x="70" y="664" font-size="24" font-weight="700" fill="#285742">Water-level probe</text>
+    <text x="70" y="692" font-size="20">Analog level signal</text>
+    <g>
+    <rect x="382" y="192" width="322" height="110" rx="8" fill="#eaf3fb" stroke="#6a8eab" stroke-width="1.8"/>
+    <text x="401" y="224" font-size="24" font-weight="700" fill="#204f74">Acquire and condition</text>
+    <text x="401" y="253" font-size="19">Read enabled inputs</text>
+    <text x="401" y="278" font-size="19">Calibrate and check health</text>
+    </g>
+    <g>
+    <rect x="382" y="339" width="322" height="108" rx="8" fill="#eaf3fb" stroke="#6a8eab" stroke-width="1.8"/>
+    <text x="401" y="371" font-size="24" font-weight="700" fill="#204f74">Telemetry snapshot</text>
+    <text x="401" y="400" font-size="19">Readings and health flags</text>
+    <text x="401" y="425" font-size="19">Device ID, boot ID and sequence</text>
+    </g>
+    <g>
+    <rect x="382" y="493" width="322" height="108" rx="8" fill="#fcf3e4" stroke="#ab854d" stroke-width="1.8"/>
+    <text x="401" y="525" font-size="24" font-weight="700" fill="#684718">LittleFS retry queue</text>
+    <text x="401" y="554" font-size="21">Buffer measured samples if</text>
+    <text x="401" y="579" font-size="21">upload is unavailable</text>
+    </g>
+    <g>
+    <rect x="382" y="630" width="322" height="100" rx="8" fill="#f1edf8" stroke="#927dac" stroke-width="1.8"/>
+    <text x="401" y="662" font-size="24" font-weight="700" fill="#554071">Pairing and credentials</text>
+    <text x="401" y="691" font-size="19">Save owner and Wi-Fi settings</text>
+    </g>
+    <g>
+    <rect x="814" y="177" width="256" height="129" rx="8" fill="#eaf5ef" stroke="#6d9680" stroke-width="1.8"/>
+    <text x="833" y="209" font-size="24" font-weight="700" fill="#285742">Local network</text>
+    <text x="833" y="238" font-size="18">Web Doctor diagnostics</text>
+    <text x="833" y="261" font-size="18">Authorized app readings</text>
+    <text x="833" y="284" font-size="18">Encrypted owner response</text>
+    </g>
+    <g>
+    <rect x="814" y="355" width="256" height="121" rx="8" fill="#eaf3fb" stroke="#6a8eab" stroke-width="1.8"/>
+    <text x="833" y="387" font-size="24" font-weight="700" fill="#204f74">Cloud API</text>
+    <text x="833" y="416" font-size="19">Signed HTTPS over Wi-Fi</text>
+    <text x="833" y="439" font-size="19">Live upload and replay</text>
+    <text x="833" y="462" font-size="19">Complete device claims</text>
+    </g>
+    <g>
+    <rect x="814" y="625" width="256" height="110" rx="8" fill="#f1edf8" stroke="#927dac" stroke-width="1.8"/>
+    <text x="833" y="657" font-size="24" font-weight="700" fill="#554071">Native mobile app</text>
+    <text x="833" y="686" font-size="19">BLE claim and encrypted</text>
+    <text x="833" y="711" font-size="19">Wi-Fi provisioning</text>
+    </g>
+    <path d="M300 245H381" fill="none" stroke="#384e61" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M543 302V338" fill="none" stroke="#384e61" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M704 362H758V237H813" fill="none" stroke="#384e61" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M704 397H813" fill="none" stroke="#384e61" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M543 447V492" fill="none" stroke="#384e61" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M704 546H774V449H813" fill="none" stroke="#384e61" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M813 680H705" fill="none" stroke="#384e61" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+    <text x="50" y="785" font-size="20" fill="#3a5063">Water-level percentage requires calibration. The pH input starts disabled.</text>
+  </g>
+</svg>
