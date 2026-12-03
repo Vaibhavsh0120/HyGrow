@@ -108,7 +108,7 @@ Hold **BOOT** for **3 seconds**, then release to turn Bluetooth pairing on or of
 
 | Component | Where to work |
 | --- | --- |
-| [HyGrow Software](https://github.com/Keys-3/HyGrow_Software) | `Frontend` for Expo and native modules, `Backend` for the API, `Backend/firebase` for the legacy Firebase rules and Functions. |
+| [HyGrow Software](https://github.com/Keys-3/HyGrow_Software) | `Frontend` for Expo and native modules, `Backend` for the API, and `deploy` for the Coolify web container. |
 | [HyGrow IoT](https://github.com/Vaibhavsh0120/HyGrow_IoT) | ESP32-S3 firmware, sensor drivers, Bluetooth setup, and the local Web Doctor. |
 | [HyGrow AI](https://github.com/sam120904/HyGrow_AI) | Training and deployment code for the leaf disease classifier. |
 | [Project documents](HyGrow_Docs/) | Project synopsis, presentations, and research notes. |
