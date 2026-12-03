@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1424" viewBox="0 0 1440 1424" role="img" aria-labelledby="title description" xml:lang="en">
+  <title id="title">HyGrow module-level architecture</title>
+  <desc id="description">Inside the ESP32-S3, sensor sampling feeds a telemetry snapshot shared by local access and signed cloud transport. The mobile device client pairs over Bluetooth Low Energy and reads telemetry over an authorized local network connection. Web and mobile sessions connect Farmer and Customer workspaces to the Express API on Oracle Cloud with Coolify. Device ingest validates proof and ownership epoch. PostgreSQL holds authoritative records and commits deduplication, latest readings, crop summaries and an outbox together. A worker batches outbox records into a private MongoDB collection with seven-day retention from receipt. Redis supports API rate limits, sign-in challenges and notification deduplication.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172737; }
+      .title { font-size: 52px; font-weight: 700; }
+      .subtitle { font-size: 25px; fill: #364f64; }
+      .section-title { font-size: 27px; font-weight: 700; }
+      .strong { font-size: 24px; font-weight: 700; }
+      .body { font-size: 21px; }
+      .label { font-size: 21px; fill: #344d61; }
+      .cap { font-size: 21px; font-weight: 700; letter-spacing: 1px; }
+      .firmware-text { fill: #285742; }
+      .app-text { fill: #204f74; }
+      .db-text { fill: #674719; }
+      .ephemeral-text { fill: #554071; }
+      .node { fill: #fff; stroke: #8c9daa; stroke-width: 1.8; }
+      .rule { fill: none; stroke: #adbcc8; stroke-width: 1.6; }
+      .flow { fill: none; stroke: #385267; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="arrow" viewBox="0 0 13 10" markerWidth="13" markerHeight="10" refX="12" refY="5" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0L13 5L0 10Z" fill="#385267"/>
+    </marker>
+  </defs>
+  <rect width="1440" height="1424" fill="#fff"/>
+  <g id="caption">
+    <text x="48" y="66" class="title">HyGrow module-level architecture</text>
+    <text x="50" y="103" class="subtitle">Device firmware, role-based clients and private cloud data services</text>
+    <path d="M48 127H1392" class="rule"/>
+  </g>
+  <g id="boundaries">
+    <rect x="48" y="157" width="566" height="367" rx="13" fill="#edf6ef" stroke="#769984" stroke-width="2"/>
+    <rect x="813" y="157" width="579" height="367" rx="13" fill="#eaf3fa" stroke="#7596b0" stroke-width="2"/>
+    <rect x="48" y="654" width="1344" height="712" rx="13" fill="#f7f9fb" stroke="#8fa3b5" stroke-width="2"/>
+    <rect x="68" y="713" width="1304" height="184" rx="10" fill="#eaf3fa" stroke="#7799b3" stroke-width="1.8"/>
+    <path d="M69 204H592M835 204H1368" class="rule"/>
+  </g>
+  <g id="firmware" data-summary="ESP32-S3 N16R8 IoT firmware">
+    <text x="70" y="191" class="section-title firmware-text">IoT firmware</text>
+    <text x="592" y="190" text-anchor="end" class="label firmware-text">ESP32-S3 N16R8</text>
+    <g id="sensor-sampling">
+      <rect x="70" y="223" width="242" height="108" rx="7" class="node"/>
+      <text x="86" y="255" class="strong">Sensor sampling</text>
+      <text x="86" y="283" class="body">Air and water sensors</text>
+      <text x="86" y="307" class="body">Light, TDS and pH</text>
+    </g>
+    <g id="telemetry-snapshot">
+      <rect x="350" y="223" width="242" height="108" rx="7" class="node"/>
+      <text x="366" y="255" class="strong">Sample snapshot</text>
+      <text x="366" y="283" class="body">Readings and health</text>
+      <text x="366" y="307" class="body">Boot ID and sequence</text>
+    </g>
+    <g id="signed-cloud-transport">
+      <rect x="70" y="373" width="242" height="122" rx="7" class="node"/>
+      <text x="86" y="405" class="strong">Cloud transport</text>
+      <text x="86" y="433" class="body">Signed Wi-Fi uploads</text>
+      <text x="86" y="457" class="body">Replay LittleFS queue</text>
+    </g>
+    <g id="local-access">
+      <rect x="350" y="373" width="242" height="122" rx="7" class="node"/>
+      <text x="366" y="405" class="strong">Local access</text>
+      <text x="366" y="433" class="body">BLE and Wi-Fi setup</text>
+      <text x="366" y="457" class="body">Verified LAN access</text>
+      <text x="366" y="481" class="body">Web Doctor</text>
+    </g>
+    <path d="M313 278H349" class="flow" marker-end="url(#arrow)"/>
+    <path d="M471 332V372" class="flow" marker-end="url(#arrow)"/>
+    <path d="M471 351H191V372" class="flow" marker-end="url(#arrow)"/>
+  </g>
+  <g id="frontend">
+    <text x="835" y="191" class="section-title app-text">Web and mobile frontend</text>
+    <g id="farmer-workspace">
+      <rect x="835" y="223" width="253" height="108" rx="7" class="node"/>
+      <text x="851" y="255" class="strong">Farmer tools</text>
+      <text x="851" y="283" class="body">Dashboard, Plant Logs</text>
+      <text x="851" y="307" class="body">Inventory, seller orders</text>
+    </g>
+    <g id="customer-workspace">
+      <rect x="1115" y="223" width="253" height="108" rx="7" class="node"/>
+      <text x="1131" y="255" class="strong">Customer tools</text>
+      <text x="1131" y="283" class="body">Marketplace and cart</text>
+      <text x="1131" y="307" class="body">COD checkout, orders</text>
+    </g>
+    <g id="device-client">
+      <rect x="835" y="373" width="253" height="122" rx="7" class="node"/>
+      <text x="851" y="405" class="strong">Device client</text>
+      <text x="851" y="433" class="body">Pair over mobile BLE</text>
+      <text x="851" y="457" class="body">Read LAN telemetry</text>
+      <text x="851" y="481" class="body">Request device claim</text>
+    </g>
+    <g id="session-client">
+      <rect x="1115" y="373" width="253" height="122" rx="7" class="node"/>
+      <text x="1131" y="405" class="strong">Session client</text>
+      <text x="1131" y="433" class="body">Sign in or resume</text>
+      <text x="1131" y="457" class="body">Load account and role</text>
+    </g>
+    <path d="M910 372V332" class="flow" marker-end="url(#arrow)"/>
+    <path d="M1242 372V352H966V332" class="flow" marker-end="url(#arrow)"/>
+    <path d="M1242 352V332" class="flow" marker-end="url(#arrow)"/>
+    <text x="1092" y="516" text-anchor="middle" class="label app-text">HTTPS client</text>
+  </g>
+  <g id="local-paths">
+    <path d="M834 399H593" class="flow" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+    <text x="714" y="385" text-anchor="middle" class="label ephemeral-text">Mobile BLE pairing</text>
+    <path d="M593 460H834" class="flow" marker-end="url(#arrow)"/>
+    <text x="714" y="446" text-anchor="middle" class="label firmware-text">Direct LAN readings</text>
+  </g>
+  <g id="cloud-paths">
+    <path d="M191 496V756" class="flow" marker-end="url(#arrow)"/>
+    <text x="213" y="570" class="label app-text">Signed device requests</text>
+    <text x="213" y="596" class="label">HTTPS · claims and telemetry</text>
+    <path d="M856 525V570H528V756" class="flow" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="692" y="555" text-anchor="middle" class="label">Sign-in and session</text>
+    <path d="M1027 525V618H861V756" class="flow" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="892" y="603" text-anchor="middle" class="label">Dashboard and crop reads</text>
+    <path d="M1210 525V756" class="flow" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="1231" y="569" class="label">COD checkout</text>
+    <text x="1231" y="595" class="label">Order updates</text>
+  </g>
+  <g id="backend">
+    <text x="691" y="690" text-anchor="middle" class="section-title app-text">Oracle Cloud · Coolify</text>
+    <text x="239" y="741" class="cap app-text">EXPRESS API</text>
+    <g id="device-api">
+      <rect x="76" y="757" width="274" height="123" rx="7" class="node"/>
+      <text x="92" y="790" class="strong">Device API</text>
+      <text x="92" y="818" class="body">Verify signature</text>
+      <text x="92" y="842" class="body">Check ownership epoch</text>
+      <text x="92" y="866" class="body">Normalize samples</text>
+    </g>
+    <g id="account-api">
+      <rect x="391" y="757" width="276" height="123" rx="7" class="node"/>
+      <text x="407" y="790" class="strong">Account access</text>
+      <text x="407" y="818" class="body">Issue or verify session</text>
+      <text x="407" y="843" class="body">Check access by role</text>
+    </g>
+    <g id="dashboard-crop-api">
+      <rect x="710" y="757" width="295" height="123" rx="7" class="node"/>
+      <text x="726" y="790" class="strong">Dashboard and crops</text>
+      <text x="726" y="818" class="body">Read latest and crop logs</text>
+      <text x="726" y="843" class="body">Check record access</text>
+    </g>
+    <g id="marketplace-api">
+      <rect x="1047" y="757" width="313" height="123" rx="7" class="node"/>
+      <text x="1063" y="790" class="strong">Marketplace</text>
+      <text x="1063" y="818" class="body">Authorize buyer or seller</text>
+      <text x="1063" y="843" class="body">Commit COD order and stock</text>
+    </g>
+    <text x="312" y="953" class="cap app-text">PRIVATE DATA SERVICES</text>
+    <g id="api-data-paths">
+      <path d="M191 881V975" class="flow" marker-end="url(#arrow)"/>
+      <path d="M610 881V975" class="flow" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <path d="M861 881V975" class="flow" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <path d="M1140 881V928H993V975" class="flow" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <path d="M1260 898V975" class="flow" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <text x="1277" y="928" class="label">Request</text>
+      <text x="1277" y="952" class="label">controls</text>
+    </g>
+  </g>
+  <g id="private-data-services">
+    <rect x="74" y="976" width="966" height="185" rx="10" fill="#fcf3e5" stroke="#ae8a50" stroke-width="2"/>
+    <text x="93" y="1010" class="section-title db-text">PostgreSQL</text>
+    <g id="telemetry-transaction">
+      <rect x="93" y="1027" width="445" height="115" rx="7" class="node"/>
+      <text x="109" y="1061" class="strong">Atomic telemetry transaction</text>
+      <text x="109" y="1089" class="body">Deduplication keys and latest readings</text>
+      <text x="109" y="1114" class="body">Crop summaries and temporary outbox</text>
+    </g>
+    <g id="authoritative-records">
+      <rect x="554" y="1027" width="466" height="115" rx="7" class="node"/>
+      <text x="570" y="1061" class="strong">Authoritative records</text>
+      <text x="570" y="1089" class="body">Accounts, sessions, device ownership</text>
+      <text x="570" y="1114" class="body">Crops, inventory, listings and COD orders</text>
+    </g>
+    <g id="redis-controls">
+      <rect x="1089" y="976" width="279" height="185" rx="10" fill="#f2eef8" stroke="#9883ad" stroke-width="2"/>
+      <text x="1106" y="1010" class="section-title ephemeral-text">Redis</text>
+      <text x="1106" y="1047" class="body">Request rate limits</text>
+      <text x="1106" y="1074" class="body">Sign-in challenges</text>
+      <text x="1106" y="1101" class="body">Deduplicate notifications</text>
+    </g>
+    <g id="archive-worker">
+      <rect x="74" y="1221" width="503" height="117" rx="8" class="node"/>
+      <text x="93" y="1255" class="strong">Raw telemetry worker</text>
+      <text x="93" y="1284" class="body">Batch and upsert by stable sample ID</text>
+      <text x="93" y="1309" class="body">Clear acknowledged outbox rows</text>
+    </g>
+    <g id="mongodb-raw-archive">
+      <rect x="682" y="1221" width="686" height="117" rx="8" fill="#eaf5ee" stroke="#769984" stroke-width="2"/>
+      <text x="701" y="1255" class="strong firmware-text">MongoDB</text>
+      <text x="701" y="1284" class="body">Private collection of normalized raw sensor samples</text>
+      <text x="701" y="1309" class="body">TTL expires samples seven days after receipt</text>
+    </g>
+    <g id="outbox-archive-path">
+      <path d="M248 1162V1220" class="flow" marker-end="url(#arrow)"/>
+      <text x="270" y="1198" class="label db-text">Committed outbox</text>
+      <path d="M578 1280H681" class="flow" marker-end="url(#arrow)"/>
+    </g>
+  </g>
+  <text x="48" y="1402" class="label">BLE = Bluetooth Low Energy · LAN = local area network · COD = cash on delivery · TTL = time to live</text>
+</svg>

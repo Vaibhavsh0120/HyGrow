@@ -37,28 +37,30 @@ flowchart LR
     Board <-->|Bluetooth setup, mobile only| App[Android, iOS and web]
     Board -->|Direct Wi-Fi, mobile only| App
     Board -->|Paired cloud upload| API[Express API]
-    Board -. Legacy cloud upload .-> Latest[(Firestore latest readings)]
-    API -->|Updates device reading| Latest
-    API <-->|Stores and reads summaries| History[(Firestore crop history)]
-    Latest -->|Cloud dashboard readings| App
-    API -->|Plant Logs summaries| App
+    API <-->|Accounts, dashboard readings, crop summaries and orders| Postgres[(PostgreSQL)]
+    API -->|Rate limits and temporary coordination| Redis[(Redis)]
+    Postgres -->|Committed telemetry outbox| Worker[Telemetry worker]
+    Worker -->|Raw sensor readings| Mongo[(MongoDB)]
+    API -->|Cloud dashboard and Plant Logs| App
     API -->|Plant inference| AI[Configured AI services]
 ```
 
 | View | Where the readings come from |
 | --- | --- |
-| Cloud dashboard | A paired ESP32 sends authenticated telemetry to the Express API, which updates Firestore. The app listens to Firestore for the latest reading. An unenrolled legacy board can upload to Firestore directly. |
+| Cloud dashboard | A paired ESP32 sends signed telemetry to the Express API. The app requests the latest device reading through the API. |
 | Direct dashboard | Android and iOS read from a paired ESP32 on the same Wi-Fi. |
-| Plant Logs | For paired devices, the app requests sensor history from the Express API, which reads the crop summaries stored in Firestore. |
+| Plant Logs | The app reads its account's daily summaries, notes, and photos through the Express API. |
+| Raw telemetry | MongoDB stores accepted samples for seven days from server receipt. |
 
 The hosted web dashboard uses Cloud. Missing or disabled readings stay unavailable. [Telemetry and crop history guide](https://github.com/Keys-3/HyGrow_Software/blob/main/docs/TELEMETRY.md)
+
+The [research architecture figures](HyGrow_Docs/research/architecture) include editable SVGs and 300 DPI PNGs for the firmware, frontend, backend workflows, complete system, and module architecture.
 
 ## Get the app
 
 | Platform | Where to start |
 | --- | --- |
-| Web | Open the [primary HyGrow web app on Oracle](https://hygrow-india.duckdns.org/) and sign in to the dashboard. |
-| Standby web | Open the [Vercel standby app](https://hygrow-virid.vercel.app/) with a Firebase account. It uses its own account and device records. |
+| Web | Open the [HyGrow web app on Oracle](https://hygrow-india.duckdns.org/) and sign in to the dashboard. |
 | Android | Download the APK from the [latest mobile release](https://github.com/Keys-3/HyGrow_Software/releases/latest). |
 | iOS | Download the unsigned IPA from the [same release](https://github.com/Keys-3/HyGrow_Software/releases/latest) for LiveContainer or external signing. |
 | LiveContainer | In **Sources → +**, paste the permanent [HyGrow source URL](https://github.com/Keys-3/HyGrow_Software/releases/latest/download/apps.json). It follows the latest successfully published release. |
@@ -80,7 +82,7 @@ Set-Location HyGrow/HyGrow_Software
 | **1 · Setup** | Install frontend and backend dependencies from their own lockfiles. |
 | **2 · Decrypt** | Restore both local `.env` files with your private age key entered in the terminal. If setting up a new environment, fill in the two `.env.example` templates instead. |
 | **3 · Encrypt** | Back up the local environment files as `.env.age` for Git. |
-| **4 · Check environment** | Check that both `.env` files have the required template keys. |
+| **4 · Check environment** | Check that both `.env` files have exactly the keys in their templates. |
 | **5 · Local** | Start the frontend and local API. Open the URL printed by Expo. The API defaults to port 3000. |
 | **6 · Hosted** | Start the frontend against the hosted API. |
 
