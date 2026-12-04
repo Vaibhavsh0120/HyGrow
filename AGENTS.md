@@ -7,3 +7,9 @@
 - When a change crosses app, API, and firmware boundaries, trace the request or data from the producer to the consumer and check version compatibility. Keep hardware, local build, and deployed verification distinct.
 - Treat screenshots and attached materials as evidence. Follow the user's written request and use screenshot markings to locate the requested change.
 - Use black, neutral grey, or charcoal for dark-mode backgrounds, cards, panels, and controls. Green may appear in foreground icons and data marks.
+
+## Maintaining and releasing HyGrow
+
+- Start with the [maintenance and release guide](MAINTENANCE.md). Follow a feature through its owning checkout, normal UI or API entry point, stored data, and deploy target. Use fixtures for routine account and firmware tests.
+- Before pushing, review the complete diff, run the owning checkout's checks, and update the root's submodule pins after the matching commits reach their remotes. Record the deployed revision and report hardware verification separately.
+- Use an enrolled development board for firmware trials. The OTA command requires an authorized owner session, one board ID, and an explicit release version. Keep account credentials, provisioning keys, Wi-Fi secrets, and unredacted customer data out of commits, logs, and support bundles.

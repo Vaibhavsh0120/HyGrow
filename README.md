@@ -106,6 +106,8 @@ Hold **BOOT** for **3 seconds**, then release to turn Bluetooth pairing on or of
 
 ## Repository map
 
+See the [maintenance and release guide](MAINTENANCE.md) for the checks, deployment steps, and customer support priorities across these repositories.
+
 | Component | Where to work |
 | --- | --- |
 | [HyGrow Software](https://github.com/Keys-3/HyGrow_Software) | `Frontend` for Expo and native modules, `Backend` for the API, and `deploy` for the Coolify web container. |
