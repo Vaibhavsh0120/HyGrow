@@ -34,8 +34,8 @@ HyGrow is a college project that connects an ESP32-S3 grow controller to an Andr
 flowchart LR
     Sensors[Grow-system sensors] --> Board[ESP32-S3]
     Board <-->|Diagnostics and calibration| Doctor[Web Doctor]
-    Board <-->|Bluetooth setup, mobile only| App[Android, iOS and web]
-    Board -->|Direct Wi-Fi, mobile only| App
+    Board <-->|Bluetooth setup on mobile and supported browsers| App[Android, iOS and web]
+    Board -->|Authenticated Direct Wi-Fi| App
     Board -->|Paired cloud upload| API[Express API]
     API <-->|Accounts, dashboard readings, crop summaries and orders| Postgres[(PostgreSQL)]
     API -->|Rate limits and temporary coordination| Redis[(Redis)]
@@ -48,11 +48,11 @@ flowchart LR
 | View | Where the readings come from |
 | --- | --- |
 | Cloud dashboard | A paired ESP32 sends signed telemetry to the Express API. The app requests the latest device reading through the API. |
-| Direct dashboard | Android and iOS read from a paired ESP32 on the same Wi-Fi. |
+| Direct dashboard | Android, iOS, and supported browsers discover the selected paired ESP32 on the same Wi-Fi. |
 | Plant Logs | The app reads its account's daily summaries, notes, and photos through the Express API. |
 | Raw telemetry | MongoDB stores accepted samples for seven days from server receipt. |
 
-The hosted web dashboard uses Cloud. Missing or disabled readings stay unavailable. [Telemetry and crop history guide](https://github.com/Keys-3/HyGrow_Software/blob/main/docs/TELEMETRY.md)
+Use Cloud when the browser cannot reach the board directly. Missing or disabled readings stay unavailable. Choose **Calibrate sensor** in device settings to open Web Doctor in a separate browser tab or in the mobile app. [Telemetry and crop history guide](https://github.com/Keys-3/HyGrow_Software/blob/main/docs/TELEMETRY.md)
 
 The [research architecture figures](HyGrow_Docs/research/architecture) include 300 DPI PNGs for the firmware, frontend, backend workflows, complete system, and module architecture.
 
@@ -96,13 +96,13 @@ Follow the [wire and flash steps](https://github.com/Vaibhavsh0120/HyGrow_IoT#fi
 
 ```mermaid
 flowchart LR
-    A["Enroll and flash the board"] --> B["Open Settings → Devices on the phone"]
+    A["Enroll and flash the board"] --> B["Open Manage devices → Add device"]
     B --> C["Find the board over Bluetooth"]
-    C --> D["Enter 2.4 GHz Wi-Fi and Web Doctor credentials"]
+    C --> D["Choose saved or new Wi-Fi and enter the device access password"]
     D --> E["Open Dashboard and start a crop in Plant Logs"]
 ```
 
-Hold **BOOT** for **3 seconds**, then release to turn Bluetooth pairing on or off. The onboard light blinks green while pairing is open, and pairing closes after **5 minutes**. A **30-second** hold and release resets the board and opens a fresh pairing window. Managed enrollment requires the matching deployed API. [Coolify deployment and device enrollment guide](https://github.com/Keys-3/HyGrow_Software/blob/main/docs/COOLIFY.md#device-lifecycle)
+Hold **BOOT** for **3 seconds**, then release to turn Bluetooth pairing on or off. The onboard light blinks green while pairing is open, and pairing closes after **5 minutes**. A **30-second** hold and release clears pairing and Wi-Fi while preserving pins and calibration. Managed enrollment requires the matching deployed API. [Coolify deployment and device enrollment guide](https://github.com/Keys-3/HyGrow_Software/blob/main/docs/COOLIFY.md#device-lifecycle)
 
 ## Repository map
 
