@@ -13,3 +13,4 @@
 - The server environment names identify the device-token signing key and the public web origin used in account emails. Coolify supplies the signing key to the API. Direct readings use a separate paired-board credential.
 - Coolify production values are backed up as encrypted environment files. Isolated development uses a separate `.env.local` file. The production API requires MongoDB alongside PostgreSQL and Redis.
 - The Firmware Update page distinguishes an available update, an active install, a failed check, and owner-only access. Desktop controls align with their panels and phone controls sit below their related text.
+- `dev.ps1 SetupLocal` creates an isolated development profile and a development device signing key. The Coolify backups remain separately restorable and usable with the hosted workflow.
