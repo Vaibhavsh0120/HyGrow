@@ -10,7 +10,7 @@
 
 ## Maintaining and releasing HyGrow
 
-- Work and push on `main` in the owning repository. Use the primary checkout for each repository.
+- Work and push on `main` in the existing primary checkout of each owning repository and in the HyGrow parent. Do not create separate branches or worktrees.
 - Start with the [maintenance and release guide](MAINTENANCE.md). Follow a feature through its owning checkout, normal UI or API entry point, stored data, and deploy target. Use fixtures for routine account and firmware tests.
 - Before pushing, review the complete diff, run the owning checkout's checks, and update the root's submodule pins after the matching commits reach their remotes. Record the deployed revision and report hardware verification separately.
 - Use an enrolled development board for firmware trials. The OTA command requires an authorized owner session, one board ID, and an explicit release version. Keep account credentials, provisioning keys, Wi-Fi secrets, and unredacted customer data out of commits, logs, and support bundles.
