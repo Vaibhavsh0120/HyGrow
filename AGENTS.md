@@ -1,5 +1,8 @@
 # HyGrow workspace guide
 
+- HyGrow is a final-year college project built for real growers and customers. Design account, device, and crop flows so a first-time user can complete them through the normal app or website.
+- Resolve user, device, network, and crop settings from the authorized account and normal setup flows. Keep example IDs, IPs, credentials, and personalized values in fixtures or local configuration. Use environment settings for shared deployment configuration.
+
 - This workspace contains separate Git repositories. Use the owning checkout for status, diffs, and tests, and preserve changes in the other checkouts. The root repository records the pinned submodule commits.
 - `HyGrow_Software/` owns the app, API, account flows, and server-side device and crop records. Read its `AGENTS.md` before modifying those areas.
 - `HyGrow_IoT/` owns the ESP32 firmware and onboard Web Doctor. Follow its `AGENTS.md` and bump the IoT version before pushing firmware or Web Doctor changes. Pairing and real sensor behavior require separate device verification.
