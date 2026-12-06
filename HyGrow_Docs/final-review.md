@@ -1,5 +1,7 @@
 # HyGrow code review — 31 October 2026
 
+This archive records the Firebase prototype review and its verification at the time. See the [current project documentation](../README.md#documentation) for the Coolify deployment, device setup, and current release process.
+
 All work stays on main in the parent and both reviewed component repositories.
 
 ## Changes

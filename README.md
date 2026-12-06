@@ -9,7 +9,8 @@
 <p align="center">
   <a href="https://hygrow-india.duckdns.org/">Open the web app</a> ·
   <a href="https://github.com/Keys-3/HyGrow_Software/releases/latest">Get the mobile app</a> ·
-  <a href="#quick-start">Run HyGrow locally</a>
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#documentation">Documentation</a>
 </p>
 
 <p align="center">
@@ -26,7 +27,7 @@ HyGrow is a college project that connects an ESP32-S3 grow controller to an Andr
 | **Plant Logs** | Start a crop cycle for a device, record observations and photos, see trends, mark a harvest, and export records. |
 | **Devices** | Pair a board over Bluetooth, name it, and recover its Wi-Fi connection. Rename a device without changing its permanent UID. |
 | **Web Doctor** | Open the board’s own web dashboard for sensor diagnostics, calibration, and demo mode. |
-| **Plant and farm tools** | Use configured disease and growth services, manage inventory, list produce, and track orders. |
+| **Plant and farm tools** | Ask HyGrow about your growing records, use configured disease and growth services, manage inventory, list produce, and track orders. |
 
 ## How it works
 
@@ -47,14 +48,14 @@ flowchart LR
 
 | View | Where the readings come from |
 | --- | --- |
-| Cloud dashboard | A paired ESP32 sends signed telemetry to the Express API. The app requests the latest device reading through the API. |
+| Cloud dashboard | A paired ESP32 authenticates with the Express API and uploads its readings. The app requests the latest device reading through the API. |
 | Direct dashboard | Android, iOS, and supported browsers discover the selected paired ESP32 on the same Wi-Fi. |
 | Plant Logs | The app reads its account's daily summaries, notes, and photos through the Express API. |
 | Raw telemetry | MongoDB stores accepted samples for seven days from server receipt. |
 
 Use Cloud when the browser cannot reach the board directly. Missing or disabled readings stay unavailable. Choose **Calibrate sensor** in device settings to open Web Doctor in a separate browser tab or in the mobile app. [Telemetry and crop history guide](https://github.com/Keys-3/HyGrow_Software/blob/main/docs/TELEMETRY.md)
 
-The [research architecture figures](HyGrow_Docs/research/architecture) include 300 DPI PNGs for the firmware, frontend, backend workflows, complete system, and module architecture.
+The [research architecture figures](#research-and-project-materials) document the project at the time they were prepared.
 
 ## Get the app
 
@@ -77,16 +78,7 @@ Set-Location HyGrow/HyGrow_Software
 .\dev.ps1
 ```
 
-| Menu option | Use it to |
-| --- | --- |
-| **1 · Setup** | Install frontend and backend dependencies from their own lockfiles. |
-| **2 · Decrypt** | Restore both local `.env` files with your private age key entered in the terminal. If setting up a new environment, fill in the two `.env.example` templates instead. |
-| **3 · Encrypt** | Back up the local environment files as `.env.age` for Git. |
-| **4 · Check environment** | Check that both `.env` files have exactly the keys in their templates. |
-| **5 · Local** | Start the frontend and local API. Open the URL printed by Expo. The API defaults to port 3000. |
-| **6 · Hosted** | Start the frontend against the hosted API. |
-
-Stop the services with **Ctrl+C**. The [software guide](https://github.com/Keys-3/HyGrow_Software#run-locally) covers direct commands, native LAN development, and environment setup. [Docker deployment](https://github.com/Keys-3/HyGrow_Software/blob/main/docs/DOCKER.md) is also available.
+Choose **1** to install dependencies, then reopen the menu and choose **5** to use Coolify. For isolated development, choose **8** to configure your development databases and **6** to start the local API and frontend. Open the address printed by Expo. [Software setup guide](https://github.com/Keys-3/HyGrow_Software#development-setup)
 
 If the repository was cloned without its components, run `git submodule update --init --recursive` from the project root.
 
@@ -104,17 +96,28 @@ flowchart LR
 
 Hold **BOOT** for **3 seconds**, then release to turn Bluetooth pairing on or off. The onboard light blinks green while pairing is open, and pairing closes after **5 minutes**. A **30-second** hold and release clears pairing and Wi-Fi while preserving pins and calibration. Managed enrollment requires the matching deployed API. [Coolify deployment and device enrollment guide](https://github.com/Keys-3/HyGrow_Software/blob/main/docs/COOLIFY.md#device-lifecycle)
 
-## Repository map
+## Documentation
 
-See the [maintenance and release guide](MAINTENANCE.md) for the checks, deployment steps, and customer support priorities across these repositories.
+### Project and component guides
 
-| Component | Where to work |
+| Start here | Coverage |
 | --- | --- |
-| [HyGrow Software](https://github.com/Keys-3/HyGrow_Software) | `Frontend` for Expo and native modules, `Backend` for the API, and `deploy` for the Coolify web container. |
-| [HyGrow IoT](https://github.com/Vaibhavsh0120/HyGrow_IoT) | ESP32-S3 firmware, sensor drivers, Bluetooth setup, and the local Web Doctor. |
-| [HyGrow AI](https://github.com/sam120904/HyGrow_AI) | Training and deployment code for the leaf disease classifier. |
-| [Project documents](HyGrow_Docs/) | Project synopsis, presentations, and research notes. |
+| [Workspace guide](AGENTS.md) | Repository ownership, implementation conventions, and release constraints for contributors and coding agents. |
+| [Maintenance and releases](MAINTENANCE.md) | Verification, release order, and project operations. |
+| [Update notes](RELEASE_NOTES.md) | Changes to the app, firmware, and deployment workflows. |
+| [Software documentation](https://github.com/Keys-3/HyGrow_Software#documentation) | Expo and native setup, API, crop profiles, Ask HyGrow, telemetry, and Coolify. |
+| [IoT documentation](https://github.com/Vaibhavsh0120/HyGrow_IoT#documentation) | Board setup, wiring, firmware, Web Doctor, and sensor behavior. |
+| [AI documentation](https://github.com/sam120904/HyGrow_AI#documentation) | Leaf disease classifier, training data, evaluation, and deployment. |
 
 The software, firmware, and AI are Git submodules. Publish component changes before updating their references here.
 
-If HyGrow helps with your project, [star this repository](https://github.com/Vaibhavsh0120/HyGrow).
+### Research and project materials
+
+- Academic materials include the [project synopsis](HyGrow_Docs/Synopsis%20MProject.pdf), [first presentation](HyGrow_Docs/HyGrow%20PPT%201.pptx), and [second presentation](HyGrow_Docs/HyGrow%20PPT%202.pptx).
+- Research materials include the [literature assessment and experiment plans](HyGrow_Docs/research/HYGROW_RESEARCH_OPPORTUNITIES_2026-11-14.md), [proposed abstracts](HyGrow_Docs/research/TWO_RECOMMENDED_ABSTRACTS.md), and [November 2026 bench results](HyGrow_Docs/research/PAPER_1_BENCH_TEST_RESULTS_2026-11-15.md).
+- Architecture figures cover [firmware](HyGrow_Docs/research/architecture/01-iot-architecture.png), [frontend](HyGrow_Docs/research/architecture/02-frontend-architecture.png), [application workflows](HyGrow_Docs/research/architecture/03-frontend-backend-workflows.png), [the full system](HyGrow_Docs/research/architecture/04-complete-system-architecture.png), and [modules](HyGrow_Docs/research/architecture/05-module-architecture.png).
+- The [October 2026 code review](HyGrow_Docs/final-review.md) records the earlier Firebase prototype and its verification at that time.
+
+---
+
+### 🌱 Growing or building with HyGrow? [Give this repository a star ⭐](https://github.com/Vaibhavsh0120/HyGrow) to help more growers and makers find it.

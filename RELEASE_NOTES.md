@@ -14,3 +14,6 @@
 - Coolify production values are backed up as encrypted environment files. Isolated development uses a separate `.env.local` file. The production API requires MongoDB alongside PostgreSQL and Redis.
 - The Firmware Update page distinguishes an available update, an active install, a failed check, and owner-only access. Desktop controls align with their panels and phone controls sit below their related text.
 - `dev.ps1 SetupLocal` creates an isolated development profile and a development device signing key. The Coolify backups remain separately restorable and usable with the hosted workflow.
+- Each root README links to current guides and dated records. The software quick start uses the numbered setup menu, and detailed crop, firmware, account, and environment procedures live in their guides.
+- The AI and IoT READMEs introduce each component and its architecture. Their documentation indexes link to the full model, board setup, and firmware guides. Firmware verification still compares against the previous revision after a commit is amended.
+- The software uses the Coolify account, telemetry, and marketplace APIs. The retired Firebase services, scheduler, and Razorpay checkout were removed from source. Existing paired-device records and wire identifiers are preserved.

@@ -2,7 +2,7 @@
 
 Prepared 14 November 2026 for a 1–2 week evaluation using the team's working hardware and plants.
 
-These are proposal-stage abstracts. The experiments and additions described below are planned, not completed. Add measured findings before submitting completed empirical papers. The full literature comparison, six other ideas with abstracts, and experiment plans are in [the research report](HYGROW_RESEARCH_OPPORTUNITIES_2026-11-14.md).
+These are the original proposal-stage abstracts. The [November bench-test record](PAPER_1_BENCH_TEST_RESULTS_2026-11-15.md) records the telemetry trials performed afterward. Use measured findings from the relevant experiments in a completed submission. The full literature comparison, six other ideas with abstracts, and experiment plans are in [the research report](HYGROW_RESEARCH_OPPORTUNITIES_2026-11-14.md).
 
 ## Paper 1
 

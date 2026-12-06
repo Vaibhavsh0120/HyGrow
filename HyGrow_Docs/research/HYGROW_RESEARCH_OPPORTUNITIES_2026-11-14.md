@@ -1,6 +1,6 @@
 # HyGrow: research opportunities, literature assessment, and proposed abstracts
 
-Research date: 14 November 2026. Scope: the current local HyGrow implementation, a working ESP32 with sensors and plants, and 1–2 weeks of additional work.
+Research snapshot prepared on 14 November 2026. The implementation descriptions refer to the local HyGrow prototype at that date. See the [current project documentation](../../README.md#documentation) for today's setup and the [bench-test record](PAPER_1_BENCH_TEST_RESULTS_2026-11-15.md) for the measurements obtained the next day.
 
 ## Recommendation
 
@@ -39,7 +39,11 @@ Important boundaries:
 - Existing checkpoint/ONNX artifacts predate the leaf-grouped preparation pipeline. Retraining and reevaluation are needed before attributing results to that pipeline.
 - The inspected [project synopsis](../../HyGrow_Docs/Synopsis%20MProject.pdf) describes closed-loop regulation, EC and biomass benefits beyond the current implementation. Treat these as earlier ambitions, not established paper results.
 
-Owning local sources: [root README](../../README.md), [firmware README](../../HyGrow_IoT/README.md), [telemetry schema](../../HyGrow_IoT/src/core/telemetry.h), [telemetry serialization](../../HyGrow_IoT/src/core/telemetry_json.cpp), [sensor acquisition](../../HyGrow_IoT/src/core/task_sensor.cpp), [TDS implementation](../../HyGrow_IoT/src/sensors/sensor_tds.cpp), [app telemetry guide](../../HyGrow_Software/docs/TELEMETRY.md), [normalization and eligibility rules](../../HyGrow_Software/Frontend/src/utils/telemetry.ts), [transport selection](../../HyGrow_Software/Frontend/src/hooks/useSensorData.ts), [AI README](../../HyGrow_AI/README.md), [training](../../HyGrow_AI/hydro-disease/train.py), [preparation](../../HyGrow_AI/hydro-disease/prepare_data.py), [evaluation](../../HyGrow_AI/hydro-disease/evaluate.py), and [inference](../../HyGrow_AI/hydro-disease/app.py).
+Source snapshots from the time of this report are available in the component repositories.
+
+- Firmware shows the [board guide](https://github.com/Vaibhavsh0120/HyGrow_IoT/blob/0c8330e9706002109f3325cd5f54c604b6fb9f18/README.md), [telemetry schema](https://github.com/Vaibhavsh0120/HyGrow_IoT/blob/0c8330e9706002109f3325cd5f54c604b6fb9f18/src/core/telemetry.h), [serializer](https://github.com/Vaibhavsh0120/HyGrow_IoT/blob/0c8330e9706002109f3325cd5f54c604b6fb9f18/src/core/telemetry_json.cpp), [sensor acquisition](https://github.com/Vaibhavsh0120/HyGrow_IoT/blob/0c8330e9706002109f3325cd5f54c604b6fb9f18/src/core/task_sensor.cpp), and [TDS implementation](https://github.com/Vaibhavsh0120/HyGrow_IoT/blob/0c8330e9706002109f3325cd5f54c604b6fb9f18/src/sensors/sensor_tds.cpp).
+- Software shows the [telemetry guide](https://github.com/Keys-3/HyGrow_Software/blob/c53030d2200353300eb50dc2e02fbd61b91cb6c2/FrontEnd/docs/TELEMETRY.md), [normalization rules](https://github.com/Keys-3/HyGrow_Software/blob/c53030d2200353300eb50dc2e02fbd61b91cb6c2/FrontEnd/src/utils/telemetry.ts), and [transport selection](https://github.com/Keys-3/HyGrow_Software/blob/c53030d2200353300eb50dc2e02fbd61b91cb6c2/FrontEnd/src/hooks/useSensorData.ts).
+- AI shows the [classifier guide](https://github.com/sam120904/HyGrow_AI/blob/a62a9f6f718495bafccca7d49536410a7c2bf24b/README.md) and the [training, preparation, evaluation, and inference code](https://github.com/sam120904/HyGrow_AI/tree/a62a9f6f718495bafccca7d49536410a7c2bf24b/hydro-disease).
 
 ## Literature: what is already done
 
