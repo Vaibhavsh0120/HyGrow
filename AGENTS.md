@@ -10,6 +10,7 @@
 - Start with the Documentation section of the owning repository's root `README.md`. Update that index when adding or moving a guide. Label earlier audits and experiments with the version or date they cover.
 - When a change crosses app, API, and firmware boundaries, trace the request or data from the producer to the consumer and check version compatibility. Keep hardware, local build, and deployed verification distinct.
 - Treat screenshots and attached materials as evidence. Follow the user's written request and use screenshot markings to locate the requested change.
+- For every UI change, capture the updated screens and important interaction states from the working build. Provide a local HTML gallery grouped by screen, with desktop and phone views in light and dark themes where supported. Open each screenshot at full size on click. Put changed screens first, label any older reference shots, and link the gallery in the final reply. Use fixtures or redacted data and keep the gallery outside Git.
 - Use black, neutral grey, or charcoal for dark-mode backgrounds, cards, panels, and controls. Green may appear in foreground icons and data marks.
 
 ## Maintaining and releasing HyGrow
