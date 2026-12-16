@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/Vaibhavsh0120/HyGrow/security/advisories/new
+    about: Name the affected HyGrow repository in the report.
+  - name: Request permission to reuse project material
+    url: https://hygrow-india.duckdns.org/contact
+    about: Include the repository, files and intended use.

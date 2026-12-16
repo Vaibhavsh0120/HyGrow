@@ -98,6 +98,8 @@ Hold **BOOT** for **3 seconds**, then release to turn Bluetooth pairing on or of
 
 ## Documentation
 
+[Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Report a vulnerability](SECURITY.md) · [Reuse requires written permission](LICENSE)
+
 ### Project and component guides
 
 | Start here | Coverage |
