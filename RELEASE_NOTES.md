@@ -2,6 +2,8 @@
 
 ## December 2026
 
+- App 1.8.2 shows the current reading source and puts a Pairing mode switch in Device settings. Bluetooth works during verified pairing. Auto checks that Direct has recovered before leaving a healthy Cloud connection. Removing a board clears its local key and changing the primary owner cancels pending firmware downloads.
+- Firmware 3.2.19 verifies a fresh Wi-Fi connection when a password changes on the same network. Five incorrect device passwords start a 30-second wait. Firmware 3.2.18 added sample timing and Wi-Fi status for the Bluetooth dashboard.
 - App 1.8.1 shows all enabled sensors in two columns on phones. Scroll down for the remaining readings. A floating firmware notice opens What’s new for the selected device. It hides while scrolling, and the close button dismisses that release for this board. Only the primary owner can confirm installation.
 - App 1.8.0 and firmware 3.2.17 add guided Wi-Fi changes in Manage devices. Release BOOT at steady blue, or use Pairing mode on the board's local Wi-Fi. After password verification, the board reports nearby networks, signal strength and live readings over Bluetooth. Retry a failed connection without resetting ownership or ending a crop.
 - The installed app opens with an animated welcome. The website keeps its public project pages, and account forms use one centered card. Six public pages have canonical URLs and a sitemap.
